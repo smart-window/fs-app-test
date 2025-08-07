@@ -30,15 +30,25 @@ const LoginPopup = ({setShowLogin}) => {
             newUrl += "/api/user/register"
         }
 
-        const response = await axios.post(newUrl,data);
+        await axios.post(newUrl,data).then(response => {
+            if (response.status === 200 && response.data.success) {
+                setToken(response.data.token);
+                localStorage.setItem("token", response.data.token);
+                setShowLogin(false);
+            } else if (response.status === 401) {
+                alert(response.data.message); // e.g., 'User does not exist'
+            } else {
+                alert("Unexpected response.");
+            }
+        })
+        .catch(error => {
+            if (error.response && error.response.status === 401) {
+                alert(error.response.data.message);
+            } else {
+                alert("An unexpected error occurred.");
+            }
+        });
 
-        if(response.data.success){
-            setToken(response.data.token);
-            localStorage.setItem("token", response.data.token)
-            setShowLogin(false);
-        }else{
-            alert(response.data.message);
-        }
    }
 
   return (

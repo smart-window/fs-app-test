@@ -28,12 +28,21 @@
     display: none;
 }
 
-.explore-menu-list-item img{
+.explore-menu-list-item div{
+    overflow: hidden;
     width: 7.5vw;
     min-width: 80px;
     cursor: pointer;
     border-radius: 50%;
     transition: 0.2s;
+}
+
+.explore-menu-list-item img{
+    transition: 0.2s;
+}
+
+.explore-menu-list-item:hover img {
+  transform: scale(1.2);     /* zooms in the image only */
 }
 
 .explore-menu-list-item p{
@@ -61,3 +70,4 @@
         font-size: 14px;
     }
 }
+

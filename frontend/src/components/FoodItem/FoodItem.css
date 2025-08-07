@@ -71,4 +71,11 @@
 
 .food-item-counter img{
     width: 30px;
+    flex-shrink: 0;
+}
+
+.food-item-counter p {
+    min-width: 24px;
+    text-align: center;
+    font-weight: bold;
 }
